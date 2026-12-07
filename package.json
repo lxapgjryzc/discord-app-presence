@@ -1,0 +1,18 @@
+{
+  "name": "discord-app-presence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bridge the app you are using on Windows into your Discord rich presence",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "once": "node src/index.js --once",
+    "dry-run": "node src/index.js --dry-run",
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/icons.ps1",
+    "check": "node --check src/index.js && node --check src/ipc.js && node --check src/foreground.js && node --check src/activity.js && node --check src/config.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
