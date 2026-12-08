@@ -10,7 +10,8 @@
     "once": "node src/index.js --once",
     "dry-run": "node src/index.js --dry-run",
     "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/icons.ps1",
-    "check": "node --check src/index.js && node --check src/ipc.js && node --check src/foreground.js && node --check src/activity.js && node --check src/config.js"
+    "check": "node --check src/index.js && node --check src/ipc.js && node --check src/foreground.js && node --check src/activity.js && node --check src/config.js",
+    "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-bridge.ps1"
   },
   "engines": {
     "node": ">=22.13"

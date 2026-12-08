@@ -78,10 +78,13 @@ node src/index.js --check   # 诊断：当前前台窗口为什么显示/不显�
 ```bat
 scripts\install-autostart.cmd   :: 放进启动文件夹，隐藏窗口跑 scripts\run-bridge.cmd
 scripts\uninstall-autostart.cmd
+scripts\stop-bridge.cmd         :: 停止正在跑的实例（先杀守护 cmd，再杀 node）
 ```
 
 `run-bridge.cmd` 崩溃 5 秒后重启，日志写 `logs/bridge.log`（超过 5 MB 轮换）。
 手动隐藏启动：双击 `scripts\start-bridge.vbs`。
+
+只杀 node 是不够的：守护脚本会在 5 秒后把它拉起来，所以 `stop-bridge.cmd` 先杀 `run-bridge.cmd` 再杀 node。
 
 ## 工作方式与限制
 
